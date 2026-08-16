@@ -1,0 +1,122 @@
+:root {
+  --ink: #1f2328;
+  --muted: #6b7280;
+  --accent: #0969da;
+  --line: #d9dee3;
+  --page-font: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--page-font), "PingFang SC", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ================= 页面骨架 =================
+ * Chromium 131+ 原生支持 @page margin boxes 与 counter(page/pages)。
+ * 页眉只能静态内容（string-set 不支持），页脚页码原生可用。
+ * 打印时 build.js 不传 margin，边距全部以此处 @page 为准。
+ *
+ * 这里只有页面几何（size/margin）。页眉页脚的全部内容（含封面页的
+ * :first 清除规则）由 build.js 依据 front matter 注入 <style>——
+ * 基础规则与 :first 清除必须写在同一张样式表里（README 踩坑 5），
+ * 所以本文件不出现任何 margin box 内容。
+ */
+@page {
+  size: A4;
+  margin: 26mm 18mm 24mm;
+}
+
+/* ================= 封面 =================
+ * 命名页（@page cover / page: cover）原生不支持 → 无法满幅出血，
+ * 封面只能内缩在正文区内。高度取内容区（约 247mm）减安全余量，
+ * 严禁 297mm/100vh——会溢出并挤出一页空白（实测）。
+ */
+.cover {
+  break-after: page;
+  height: 240mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 14px solid var(--accent);
+}
+.cover-kicker {
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.cover-title { font-size: 46px; font-weight: 800; letter-spacing: 0.05em; }
+.cover-subtitle { font-size: 17px; color: var(--muted); margin-top: 14px; }
+.cover-meta { margin-top: 48px; color: var(--muted); font-size: 13px; }
+
+/* ================= 目录页 =================
+ * 条目可点击跳转；无页码（target-counter 原生不支持）。
+ * .toc-title 带 break-before：目录永远从新页开始。目录页紧跟封面注入，
+ * 封面的 break-after 与它的 break-before 相邻，按分页规范合并为一次
+ * 分页，不会挤出空白页。
+ */
+.toc-title { font-size: 28px; font-weight: 800; margin: 0 0 20px; break-before: page; }
+.toc { break-after: page; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc li { margin: 4px 0; }
+.toc li.lvl-1 { font-weight: 700; margin-top: 14px; font-size: 15px; }
+.toc li.lvl-2 { padding-left: 1.6em; }
+.toc li.lvl-3 { padding-left: 3.2em; color: var(--muted); }
+.toc a { text-decoration: none; color: var(--ink); }
+
+/* ================= 正文标题 ================= */
+h1 {
+  font-size: 26px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+  margin-top: 0;
+  break-before: page; /* 每章新起页（原生 break-* 支持） */
+}
+h2 { font-size: 19px; margin-top: 1.6em; }
+h3 { font-size: 16px; }
+
+/* ================= 代码与图表 ================= */
+pre, code { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+pre {
+  background: #f6f8fa;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  break-inside: avoid;
+}
+code { font-size: 12.5px; }
+
+.mermaid { text-align: center; margin: 1.2em 0; break-inside: avoid; }
+.mermaid svg { display: block; margin: 0 auto; max-width: 100%; }
+
+/* ================= 表格（修订历史等） ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 13px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+}
+th { background: #f6f8fa; font-weight: 700; }
+tbody tr:nth-child(even) { background: #fafbfc; }
+tr { break-inside: avoid; }
+
+/* ================= 引用/强调 ================= */
+blockquote {
+  margin: 1em 0;
+  padding: 4px 14px;
+  border-left: 4px solid var(--accent);
+  color: var(--muted);
+  background: #f6f8fa;
+}

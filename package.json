@@ -1,0 +1,15 @@
+{
+  "name": "md-to-pdf-native",
+  "version": "1.0.0",
+  "description": "Markdown → PDF：纯 Chromium 原生 @page（无 paged.js），批量转换根目录 *.md，封面/目录/页眉页脚/书签/Mermaid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "mermaid": "^11.4.0",
+    "playwright": "^1.49.0"
+  }
+}
